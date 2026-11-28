@@ -1739,6 +1739,14 @@ body { font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; background:#1
     else show('journey-directory');
   });
   mondstadt.querySelector('.mondstadt-arrow-right').addEventListener('click', () => {
+    // 國家入口標題畫面按「＞」先進入蒙德－０１（既有故事圖片與對話）；
+    // 已進入蒙德－０１後，再按「＞」才前往蒙德－０２。
+    if (mondstadtStep < 2) {
+      // 先切換到蒙德－０１的純圖片狀態（step 1），由使用者點擊圖片後才顯示第一句對話。
+      mondstadtStep = 1;
+      renderMondstadtStep();
+      return;
+    }
     show('journey-mondstadt-02');
   });
   mondstadt.querySelectorAll('[data-mondstadt-return]').forEach(button => button.addEventListener('click', () => show('journey-directory')));
