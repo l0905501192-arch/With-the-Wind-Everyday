@@ -2253,6 +2253,134 @@ body { font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; background:#1
 }
 </style>
 
+
+<style id="mobile-layout-refinement-v2">
+/* 手機端修正 v2：修正頭像裁切與對話框侵入圖片；桌面版完全不受影響。 */
+@media (max-width:760px) {
+  /* 旅程目錄：四欄等寬、固定按鈕高度。 */
+  #journey-directory .journey-menu {
+    width:min(88vw,620px);
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px 10px;
+    align-items:stretch;
+    justify-items:stretch;
+  }
+  #journey-directory .journey-button {
+    width:100%;
+    height:108px;
+    min-height:108px;
+    box-sizing:border-box;
+    padding:6px 0;
+    writing-mode:vertical-rl;
+    text-orientation:upright;
+    white-space:nowrap;
+    font-size:16px;
+    line-height:1.2;
+    letter-spacing:.08em;
+    justify-content:center;
+  }
+  #journey-directory .journey-button:last-child {
+    grid-column:2 / span 2;
+    width:50%;
+    height:108px;
+    min-height:108px;
+    justify-self:center;
+  }
+
+  /* 眼睛按鈕與音樂按鈕水平排列。 */
+  .journey-mondstadt-scene .mondstadt-visibility-toggle {
+    top:14px !important;
+    left:68px !important;
+    right:auto !important;
+    width:42px !important;
+    height:42px !important;
+    min-width:42px !important;
+  }
+
+  /* 左右箭頭淡化，減少遮擋圖片與文案。 */
+  .journey-mondstadt-scene .mondstadt-arrow,
+  .journey-empty-prev {
+    width:40px !important;
+    min-width:40px !important;
+    padding:9px 0 !important;
+    color:rgba(255,255,255,.9) !important;
+    background:rgba(20,49,62,.12) !important;
+    border:1px solid rgba(255,255,255,.13) !important;
+    box-shadow:none !important;
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+    opacity:.78;
+  }
+
+  /* 對話框固定在圖片下方的獨立區域，不再用高度推算上緣。 */
+  .journey-mondstadt-scene .mondstadt-dialogue {
+    left:5% !important;
+    right:5% !important;
+    top:68% !important;
+    bottom:4.5% !important;
+    width:auto !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    box-sizing:border-box !important;
+    padding:30px 28px 18px !important;
+    overflow:visible !important;
+    display:flex !important;
+    flex-direction:column;
+    justify-content:flex-start;
+  }
+
+  /* 頭像保持原本手機尺寸；讓它從對話框上緣向上顯示，不再被框體裁掉。 */
+  .journey-mondstadt-scene .mondstadt-avatar {
+    display:block !important;
+    visibility:visible !important;
+    opacity:1;
+    z-index:7 !important;
+    bottom:calc(100% - 3px) !important;
+    max-width:none !important;
+    object-fit:contain;
+    pointer-events:none;
+  }
+  .journey-mondstadt-scene .mondstadt-dialogue.girl .mondstadt-avatar {
+    right:5% !important;
+    left:auto !important;
+  }
+  .journey-mondstadt-scene .mondstadt-dialogue.boy .mondstadt-avatar {
+    left:5% !important;
+    right:auto !important;
+  }
+
+  /* 男女角色共用相同文字尺寸與間距，避免不同句子各自縮放。 */
+  .journey-mondstadt-scene .mondstadt-speaker {
+    position:relative;
+    z-index:1;
+    flex:0 0 auto;
+    font-size:20px !important;
+    line-height:1.2 !important;
+    margin:0 0 4px !important;
+  }
+  .journey-mondstadt-scene .mondstadt-identity {
+    position:relative;
+    z-index:1;
+    flex:0 0 auto;
+    font-size:12px !important;
+    line-height:1.35 !important;
+    margin:0 0 10px !important;
+  }
+  .journey-mondstadt-scene .mondstadt-line {
+    position:relative;
+    z-index:1;
+    flex:0 1 auto;
+    min-height:0;
+    font-size:clamp(15px,3.2vw,18px) !important;
+    line-height:1.48 !important;
+    letter-spacing:.035em !important;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="app">
